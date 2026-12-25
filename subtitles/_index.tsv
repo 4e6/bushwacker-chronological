@@ -11,7 +11,6 @@ year	video_id	source	srt_file	title
 -1600	rhpj_69Qezg	yt-auto	rhpj_69Qezg.ru.srt	Докитайская история Китая
 -1550	IRvS4wrsMYU	yt-auto	IRvS4wrsMYU.ru.srt	Древний Египет. Возвышение Нового Царства
 -1500	4himGneaZsw	yt-auto	4himGneaZsw.ru.srt	Ведический мир древней Индии
--1500	1VJzyZcZQD4	yt-auto	1VJzyZcZQD4.ru.srt	Первые цивилизации Америки
 -1290	a23Az24sLG0	yt-auto	a23Az24sLG0.ru.srt	Древний Египет. Упадок и смерть Нового Царства
 -1200	NeFp1AjHgq8	yt-auto	NeFp1AjHgq8.ru.srt	Одиссея
 -1200	65djxs3IuHg	yt-auto	65djxs3IuHg.ru.srt	Исторический ветхозаветный Израиль
@@ -34,6 +33,7 @@ year	video_id	source	srt_file	title
 -175	S4DqFjWyvpI	yt-auto	S4DqFjWyvpI.ru.srt	Иудея под властью греков и римлян
 100	ON08uK42tYE	yt-auto	ON08uK42tYE.ru.srt	Раннее христианство позднего Рима
 184	yfXjQIH-WaU	yt-auto	yfXjQIH-WaU.ru.srt	Агония империи Хань и эпоха Троецарствия в Китае
+250	1VJzyZcZQD4	yt-auto	1VJzyZcZQD4.ru.srt	Первые цивилизации Америки
 317	HvVFxUtNEDQ	yt-auto	HvVFxUtNEDQ.ru.srt	Раннесредневековый Китай. Северные и Южные династии.
 376	Id2R9S32yEA	yt-auto	Id2R9S32yEA.ru.srt	Романо-германский мир
 450	jQtj8uANmIE	whisper	jQtj8uANmIE.ru.srt	Англосаксы и рождение Англии
@@ -99,7 +99,6 @@ year	video_id	source	srt_file	title
 1869	Rv8bSKUS0Ro	whisper	Rv8bSKUS0Ro.ru.srt	Япония 1869-1912. Эпоха Мэйдзи.
 1870	iesCp2swjAs	yt-auto	iesCp2swjAs.ru.srt	"Позолоченный век" США
 1871	a_Po1K_8AcI	yt-auto	a_Po1K_8AcI.ru.srt	Франция 1871-1914. "Прекрасная эпоха" Третьей Республики.
-1897	mAgKw__y88I	yt-auto	mAgKw__y88I.ru.srt	Сионизм и возникновение современного Израиля
 1900	TYy9KG8gY9w	whisper	TYy9KG8gY9w.ru.srt	20-й век в истории
 1912	invu4id1Kec	whisper	invu4id1Kec.ru.srt	Китай 1912-1936. Республиканский опыт.
 1912	zq5q5-ERJ2g	whisper	zq5q5-ERJ2g.ru.srt	Япония 1912-1945. Особенности японского колониализма.
@@ -108,6 +107,7 @@ year	video_id	source	srt_file	title
 1915	SfTuUUbMZyQ	yt-auto	SfTuUUbMZyQ.ru.srt	Bushwacker-ликбез. Первая Мировая: Смерть гуманизма.
 1917	abXpirjFWIY	whisper	abXpirjFWIY.ru.srt	Bushwacker-ликбез. Первая Мировая: вместо эпилога.
 1914	LhOH-1yTSH4	supadata	LhOH-1yTSH4.ru.srt	Франция в Первой мировой войне (1914-1918)
+1918	mAgKw__y88I	yt-auto	mAgKw__y88I.ru.srt	Сионизм и возникновение современного Израиля
 1919	B_AuO1jzaN8	yt-auto	B_AuO1jzaN8.ru.srt	США в числе мировых лидеров, первая половина ХХ в.
 1919	cgc9aerg4oA	yt-auto	cgc9aerg4oA.ru.srt	Истоки и развитие итальянского фашизма
 1920	f_rjtcJH51Y	yt-auto	f_rjtcJH51Y.ru.srt	История успеха национал-социализма
@@ -119,8 +119,6 @@ year	video_id	source	srt_file	title
 1945	BNkYi4aA0PE	yt-auto	BNkYi4aA0PE.ru.srt	История Тайваня, часть 2: Китайская Республика
 1945	9pNuwYZEp9w	yt-auto	9pNuwYZEp9w.ru.srt	Послевоенные США (1945 - 1960)
 1948	QhROKjpuLMM	whisper	QhROKjpuLMM.ru.srt	Bushwacker-ликбез. Введение в Корею
-1948	8xiHqkuCJMo	whisper	8xiHqkuCJMo.ru.srt	Bushwacker-ликбез. Беженцы и ответы на вопросы
-1948	XGR4tC75Qs8	whisper	XGR4tC75Qs8.ru.srt	Bushwacker-ликбез. Современная КНДР
 1949	Fix0gSEIdHA	yt-auto	Fix0gSEIdHA.ru.srt	Китай 1949-1961. "Большой скачок".
 1950	SOEzkF-JBKE	yt-auto	SOEzkF-JBKE.ru.srt	Японское экономическое чудо-юдо
 1960	7IrWgmnrt8c	yt-auto	7IrWgmnrt8c.ru.srt	США в 1960е: "Великое общество", Контркультура, Вьетнам
@@ -130,4 +128,6 @@ year	video_id	source	srt_file	title
 1976	gJ3Ruh7ixpc	yt-auto	gJ3Ruh7ixpc.ru.srt	Китай 1976-1992. "Социализм с китайской спецификой"
 1980	AlOP2jYks10	yt-auto	AlOP2jYks10.ru.srt	США в 1980е: Холодная война, Рейганомика и конец истории
 1992	sdKVcda555U	yt-auto	sdKVcda555U.ru.srt	Китай на рубеже тысячелетий
+1994	8xiHqkuCJMo	whisper	8xiHqkuCJMo.ru.srt	Bushwacker-ликбез. Беженцы и ответы на вопросы
+1994	XGR4tC75Qs8	whisper	XGR4tC75Qs8.ru.srt	Bushwacker-ликбез. Современная КНДР
 2011	HoADfUpm3GU	yt-auto	HoADfUpm3GU.ru.srt	Ликбез по Сирии
