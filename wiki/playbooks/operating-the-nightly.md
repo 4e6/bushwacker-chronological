@@ -17,14 +17,23 @@ the [pipeline](/architecture/nightly-sync.md).
 Actions → `nightly-sync` → Run; or `playlist-apply` → Run (`dry-run` = read-only
 diff, `apply` = write). **Watch the first real period-episode insert** in the
 Actions log — a live `playlistItems.insert` is the least battle-tested step.
+`playlist-apply` also **moves** videos into file order; the nightly does not. Its
+dry-run lists every move first.
 
 # Recovery
 
 No human gate, so a misclassification goes live — but it is recoverable: the apply
 [never deletes](/architecture/nightly-sync.md#why-apply-runs-inline-and-main-stays-unprotected) (worst case
-a misplaced entry, fixed by editing the file + re-applying), and
+a misplaced entry), and
 [duration-first](/architecture/nightly-sync.md#why-classification-is-duration-first) makes Shorts
 reliable. Main residual exposure: a period episode with a wrong year.
+
+**To fix a misplaced video:** move its 3-line block in `bushwacker_playlist.txt`, correct
+`[YEAR]` and its `subtitles/_index.tsv` row, and merge to `main`. A human merge that
+touches the playlist file runs `playlist-apply`, which moves the live entry.
+
+An issue titled "Check playlist placement" means the classifier was unsure. The video is
+already live; fix it as above or close the issue.
 
 Optional safety valve (not enabled): gate the auto-merge so Shorts/meta auto-merge
 but period-episode PRs wait for a human glance.

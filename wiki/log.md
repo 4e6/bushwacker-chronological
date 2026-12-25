@@ -1,5 +1,15 @@
 # Update Log
 
+## 2026-12-25
+* **Change**: The [`[YEAR]` key](/domain/source-files.md#the-year-sort-key) is now the start
+  of a video's main body, not of "the period it is about", which had let an endpoint or
+  a title theme set it. The classifier sees samples of the whole video instead of the
+  intro, and raises an issue when unsure ([nightly sync](/architecture/nightly-sync.md)).
+* **Change**: `playlist-apply` can move live entries into file order
+  ([operating the nightly](/playbooks/operating-the-nightly.md#recovery)). The docs had
+  claimed that editing the file and re-applying fixed a misplacement; it did not, because
+  the script only inserted.
+
 ## 2026-11-01
 * **Migration**: Bundle moved from `.wiki/` to `wiki/`, so it is visible in file
   listings and on GitHub. Pages and bundle-absolute links are unchanged; the

@@ -10,7 +10,8 @@ subtitles/_index.tsv in chronological (playlist) order.
 Normally the only missing video is the one the nightly sync just added, but the
 playlist-vs-subtitles diff is used as the signal (not new_videos.json), so this
 also backfills earlier gaps and *retries* anything a previous run couldn't fetch.
-Existing _index.tsv rows are reused verbatim — the only diff is the inserted row.
+Existing _index.tsv rows are reused, so the only diff is the inserted row (plus the
+year of any entry that was re-dated in the playlist).
 
 Why srv1 (not the default .vtt/.srt download): YouTube's auto-caption vtt/srt is
 ~2 MB of "rolling" duplicated lines with word-timing tags. Its native `srv1`
@@ -148,8 +149,9 @@ def read_index():
 
 
 def write_index(entries, index, fetched):
-    """Rebuild _index.tsv in playlist order; reuse existing rows verbatim,
-    insert a fresh row for each newly fetched id at its chronological slot."""
+    """Rebuild _index.tsv in playlist order; reuse existing rows (with the year
+    refreshed from the playlist, which may have been re-dated), insert a fresh
+    row for each newly fetched id at its chronological slot."""
     out = [INDEX_HEADER]
     covered = set()
     for e in entries:
@@ -158,7 +160,7 @@ def write_index(entries, index, fetched):
             out.append([str(e["year"]), vid, fetched[vid], f"{vid}.ru.srt", e["title"]])
             covered.add(vid)
         elif vid in index:
-            out.append(index[vid])
+            out.append([str(e["year"]), *index[vid][1:]])
             covered.add(vid)
     # Never silently drop an existing row for a video that left the playlist.
     orphans = [v for v in index if v not in covered]

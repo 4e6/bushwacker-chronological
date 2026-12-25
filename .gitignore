@@ -12,6 +12,10 @@
 # it (one Supadata call feeds both). Not committed — rebuilt each run.
 .subs_cache/
 
+# Classifier's note about an uncertain placement; CI turns it into an issue
+placement_notes.md
+placement_issue.md
+
 # Python
 __pycache__/
 *.pyc
