@@ -30,6 +30,8 @@ multiple-choice prompt to ask how each option actually worked (token cost, how
 date extraction is processed, whole-transcript vs. intro) before choosing the
 focused 15–20 min intro. That exploration changed the design — it dropped a
 brittle regex date-sweep in favour of letting the model read the prose, because
-auto-captions garble exact numbers.
+auto-captions garble exact numbers. (The intro has since been replaced by
+[samples of the whole video](/architecture/nightly-sync.md#why-the-classifier-sees-the-whole-video);
+that change went through the same dialogue.)
 
 See also [metered-API cost discipline](/conventions/metered-api-cost-discipline.md).

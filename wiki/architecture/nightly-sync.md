@@ -9,7 +9,7 @@ sources:
   - resource: .github/workflows/playlist-apply.yml
   - resource: scripts/detect_new.py
   - resource: scripts/classify_prompt.md
-sources_digest: d21aeedceee70ef6
+sources_digest: c80d2179e4639b4a
 ---
 
 # Responsibility
@@ -28,7 +28,7 @@ the set of rules it automates. Its cron staying alive at all is the
    RSS + API, **not yt-dlp** — see [Gotchas](#gotchas). Skips the rest if nothing
    is new.
 2. **`fetch_transcripts.py`** — before the LLM, adds each new episode's
-   `transcript_intro` for dating (see [subtitle mirror](/architecture/subtitles.md)).
+   `transcript_samples` for placing it (see [subtitle mirror](/architecture/subtitles.md)).
 3. **`claude -p`** with `classify_prompt.md` — classifies each new video (Short /
    meta / period, [duration-first](/architecture/nightly-sync.md#why-classification-is-duration-first))
    and edits the text files. The LLM **only edits files**: no YouTube token, no
@@ -39,12 +39,17 @@ the set of rules it automates. Its cron staying alive at all is the
    changed, then **auto-merges** it (squash — the repo's only enabled method). The
    merged PRs are the change log — the only other writer is the monthly
    [keepalive](/architecture/keepalive.md), which commits straight to `main`.
+6. **Uncertain placement → GitHub issue.** The classifier writes its doubt to
+   `placement_notes.md` and a later step opens an issue. Not a note in the PR: that
+   merges itself, so nobody would read it.
 
 # Job `apply`
 
 Runs only when `bushwacker_playlist.txt` changed (a period episode was added):
 `yt_playlist_sync.py` (`APPLY=1`) inserts the new video at its chronological
-position via the [Data API](/integrations/youtube-data-api.md). Deterministic, no
+position via the [Data API](/integrations/youtube-data-api.md). It reports entries whose
+live order differs from the file but **does not move them**: moving needs `REORDER=1`,
+which only `playlist-apply.yml` sets. Deterministic, no
 LLM, gated by the **`youtube-prod`** environment (deployment branch = `main`).
 Shorts/meta touch `excluded.txt` only → `apply` is skipped, nothing hits YouTube.
 
@@ -88,12 +93,17 @@ longer videos are a **period episode** (about one era → playlist, dated to a
 (5000–8000 s), so the gap is wide.
 
 Reliable Shorts detection is what makes the no-human-gate nightly safe; the main
-residual exposure is a period episode with a *wrong year*. To cut that, the
-classifier is fed a **transcript intro** (`fetch_transcripts.py`, see
-[subtitle mirror](/architecture/subtitles.md)): for an ambiguous year, prefer
-explicit title dates, then the intro's described era (auto-captions garble exact
-digits — read the era, not scraped numbers), then the description, then
-historical knowledge. Full procedure: [manual sync](/playbooks/manual-sync.md).
+residual exposure is a period episode with a *wrong year*. Full procedure:
+[manual sync](/playbooks/manual-sync.md).
+
+## Why the classifier sees the whole video
+
+The [sort key](/domain/source-files.md#the-year-sort-key) is the era that fills most of
+the runtime, which can't be judged from an opening. So `fetch_transcripts.py` gives the
+classifier a short timestamped excerpt from every couple of minutes, start to end. It
+costs no extra [Supadata](/integrations/supadata.md) credit, since the full transcript is
+fetched anyway. The model reads the era described rather than scraping numbers, because
+auto-captions garble digits.
 
 ## Why apply runs inline and `main` stays unprotected
 
@@ -120,6 +130,10 @@ YouTube write is the `apply` job *inside* this workflow, gated by the
   about length, duration does not.
 - **A `push`-triggered apply workflow.** The bot's `GITHUB_TOKEN` merge never
   fires it, so the playlist would silently stop updating.
+- **Showing the classifier only the first 15–20 min.** Used until December 2026. It
+  can't tell a long run-up from the subject.
+- **Letting the nightly move existing videos.** One bad classification could then
+  reshuffle the live playlist with nobody watching.
 - **Branch protection requiring review on `main`.** Blocks the auto-merge; the
   loop breaks without any error. The unattended risk it would guard against is
   bounded instead by apply being insert-only, so a misclassification is

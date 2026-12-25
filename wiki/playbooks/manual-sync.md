@@ -29,10 +29,11 @@ Use the **ID set-difference** — stable, unlike "last video id" or upload dates
 
 [Duration-first](/architecture/nightly-sync.md#why-classification-is-duration-first): Short (≲350 s)
 → `excluded.txt`; meta → `excluded.txt`; else a period episode → pick its
-[`[YEAR]`](/domain/source-files.md). For an ambiguous year, read the transcript
-intro (CI does this via `fetch_transcripts.py`; by hand,
-`yt-dlp --write-auto-subs --sub-langs "ru.*,ru" --skip-download`), reading the era
-described, not garbled digits. No captions →
+[`[YEAR]`](/domain/source-files.md#the-year-sort-key) and line by the main body, following
+"Placing a period episode" in `scripts/classify_prompt.md`. To see how the runtime is
+divided, fetch the subtitle first, then
+`python3 scripts/fetch_transcripts.py --sample <ID>`; read the era described, not garbled
+digits. No captions →
 [Whisper](/playbooks/subtitle-generation.md).
 
 # 3. Apply

@@ -7,7 +7,7 @@ timestamp: 2026-07-27T18:15:00Z
 sources:
   - resource: scripts/fetch_subtitles.py
   - resource: scripts/fetch_transcripts.py
-sources_digest: b8fd9fd8e73d704c
+sources_digest: 1588a80552460f5f
 ---
 
 # Responsibility
@@ -38,9 +38,9 @@ is recorded honestly in `_index.tsv`.
 
 # Classify-time prefetch
 
-`fetch_transcripts.py` runs *before* the classifier to fetch the first ~15–20 min
-of a new episode's captions as `transcript_intro`
-([for dating](/architecture/nightly-sync.md#why-classification-is-duration-first)), caching the full
+`fetch_transcripts.py` runs *before* the classifier to fetch a new episode's
+captions and sample them as `transcript_samples`
+([for placing it](/architecture/nightly-sync.md#why-the-classifier-sees-the-whole-video)), caching the full
 SRT so the mirror step reuses it — one [Supadata](/integrations/supadata.md)
 credit feeds both. Per-video isolation + an atomic `new_videos.json` write keep
 that handoff safe.

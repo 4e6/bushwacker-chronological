@@ -40,12 +40,41 @@ as "new" every sync.
 
 # The `[YEAR]` sort key
 
-`[YEAR]` = the **start year of the historical period** the video is about.
-Negative = BCE, positive = CE, smaller = older; the file sorts ascending. For a
-broad span, use the start of the polity/era (Republic of Venice → 697; "Хетты" →
--1650; "Ликбез по Сирии" → 2011). Period labels stay in Russian, matching the
-existing style. How the year is chosen for a new video:
-[duration-first classification](/architecture/nightly-sync.md#why-classification-is-duration-first).
+`[YEAR]` = the year the video's **main body** starts: the era that fills most of its
+runtime. Negative = BCE, positive = CE, smaller = older; the file sorts ascending.
+A run-up doesn't count, however long, and neither does an endpoint the video only
+reaches at the close. Period labels stay in Russian, matching the existing style.
+
+Exceptions, each because the plain rule would put the video somewhere odd to watch:
+
+| Case | Year | Example |
+|---|---|---|
+| Title states a range and the content matches | start of the range | Корё → 935 |
+| Broad survey | start of the period it declares | «Мир в 19-м веке» → 1800 |
+| A country's or city's whole story, founding to about the present | its founding, even if the early years get little time | Южная Африка → 1652, Сингапур → 1819 |
+| Older history told only to explain a later subject | the later subject | «Ликбез по Сирии» → 2011 |
+
+**The order of lines is what the live playlist follows**; `[YEAR]` only helps choose
+the line. So ties are settled by position, and a line may sit slightly out of year
+order to keep a numbered series together. The steps for choosing the line are in
+`scripts/classify_prompt.md`.
+
+## Why the main body
+
+The playlist should feel like moving from ancient to modern, and that is decided by
+what is on screen most of the time. «Изобретение цивилизации» was keyed -3500 for
+Sumer, which it reaches in the last minutes of three hours; most of it is prehistory,
+yet it played after Predynastic Egypt.
+
+## Rejected alternatives
+
+- **The earliest date mentioned.** Most episodes open on deep background, so nearly
+  everything would drift early.
+- **The start of the earliest *important* part.** Ambiguous exactly where it matters:
+  «Докитайская история Китая» would open the playlist for its rice farming, though
+  most of it is the Bronze Age.
+- **The midpoint of the span.** Drags long national histories late, away from where the
+  viewer first meets the country.
 
 # subtitles/_index.tsv
 
@@ -64,9 +93,9 @@ already classified.
   so a missed upload is simply caught on a later run.
 - The change log is the git history of these files (the merged sync PRs).
 - Writes to YouTube are one-directional and deterministic
-  ([apply job](/architecture/nightly-sync.md#job-apply)), and the code only ever
-  inserts, so the worst case is a misplaced entry — fixable by editing the file
-  and re-applying.
+  ([apply job](/architecture/nightly-sync.md#job-apply)). The code never deletes, and
+  unattended it only inserts, so the worst case is a misplaced entry — fixable by
+  [moving its lines](/playbooks/operating-the-nightly.md#recovery).
 
 # Rejected alternatives
 

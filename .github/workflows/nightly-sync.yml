@@ -14,6 +14,7 @@ on:
 permissions:
   contents: write            # push the sync branch + merge
   pull-requests: write       # open/merge the PR
+  issues: write              # report placements the classifier is unsure of
 
 concurrency:
   group: nightly-sync
@@ -37,11 +38,11 @@ jobs:
           OUT_JSON: ${{ github.workspace }}/new_videos.json
         run: python3 scripts/detect_new.py
 
-      # Before classifying, fetch each new *episode's* captions and add the first
-      # ~15–20 min to new_videos.json as `transcript_intro`, so the LLM can pin the
-      # period's start year from the video's own words — a wrong year is the loop's #1
+      # Before classifying, fetch each new *episode's* captions and add timestamped
+      # excerpts from the whole video to new_videos.json as `transcript_samples`, so the
+      # LLM can place it by the era that fills most of it — a wrong year is the loop's #1
       # error mode. Best-effort / continue-on-error: no transcript → the classifier
-      # falls back to title+description exactly as before, so this never gates the sync.
+      # falls back to title+description, so this never gates the sync.
       # Supadata does the fetch here (yt-dlp isn't installed yet and is usually blocked
       # from CI); the SRT is cached (.subs_cache/) so the later subtitles step reuses
       # this one fetch — a single Supadata credit feeds both classification and the mirror.
@@ -63,6 +64,7 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
+          : > placement_notes.md   # the classifier fills this in only when unsure
           PROMPT="$(cat scripts/classify_prompt.md)
 
           Run date (UTC): $(date -u +%F). New uploads are in new_videos.json."
@@ -175,6 +177,20 @@ jobs:
           done
           echo "::error::could not auto-merge PR #$PR after $i attempts"; exit 1
 
+      # The sync PR merges itself, so a doubt written there would go unseen. An issue
+      # notifies the maintainer. Never blocks the sync: the placement is already merged.
+      - name: Report uncertain placements
+        if: steps.detect.outputs.has_new == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          grep -q '[^[:space:]]' placement_notes.md || { echo "no doubts"; exit 0; }
+          # LLM text derived from untrusted captions: strip @ so it can't ping anyone.
+          tr -d '@' < placement_notes.md | head -c 10000 > placement_issue.md
+          gh issue create --title "Check playlist placement ($(date -u +%F))" \
+            --body-file placement_issue.md
+
   # Separate job so the write happens inside the youtube-prod environment
   # (deployment branch = main). Runs only when a period episode was added.
   apply:
@@ -191,5 +207,5 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          APPLY: "1"
+          APPLY: "1"            # no REORDER: unattended runs insert, never move
         run: python3 scripts/yt_playlist_sync.py

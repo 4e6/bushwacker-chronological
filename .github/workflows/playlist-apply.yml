@@ -38,5 +38,6 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           # push (post-merge) → real write; manual dispatch → per the mode input
+          REORDER: "1"          # a human changed the file, so follow its order
           APPLY: ${{ (github.event_name == 'push' || inputs.mode == 'apply') && '1' || '' }}
         run: python3 scripts/yt_playlist_sync.py
