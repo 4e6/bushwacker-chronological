@@ -54,7 +54,9 @@ modern. So a video belongs where its **main body** is, not where its story start
    halfway through the video; if that is a different era, look again.
 3. **These override step 2:**
    - The title gives a date range and the content matches it → the start of that range.
-   - A broad survey ("Мир в 19-м веке") → the start of the period it declares.
+   - A broad survey ("Мир в 19-м веке") → the start of the period it declares. A survey of
+     a region's "first civilizations" starts with the first one ("Первые цивилизации
+     Америки" → the Olmecs, -1500), even if later ones get more time.
    - A country's or city's whole story, from its founding to about the present → its
      founding, even if the early years get little time, so the viewer meets the place
      when its story begins. This is only for stories that reach about the present: a

@@ -50,7 +50,7 @@ Exceptions, each because the plain rule would put the video somewhere odd to wat
 | Case | Year | Example |
 |---|---|---|
 | Title states a range and the content matches | start of the range | Корё → 935 |
-| Broad survey | start of the period it declares | «Мир в 19-м веке» → 1800 |
+| Broad survey | start of the period it declares | «Мир в 19-м веке» → 1800; «Первые цивилизации Америки» → -1500, for the Olmecs, though Teotihuacan and the Maya fill more of it |
 | A country's or city's whole story, founding to about the present | its founding, even if the early years get little time | Южная Африка → 1652, Сингапур → 1819 |
 | Older history told only to explain a later subject | the later subject | «Ликбез по Сирии» → 2011 |
 
