@@ -50,7 +50,8 @@ Exceptions, each because the plain rule would put the video somewhere odd to wat
 | Case | Year | Example |
 |---|---|---|
 | Title states a range and the content matches | start of the range | Корё → 935 |
-| Broad survey | start of the period it declares | «Мир в 19-м веке» → 1800; «Первые цивилизации Америки» → -1500, for the Olmecs, though Teotihuacan and the Maya fill more of it |
+| Broad survey | start of the period it declares | «Мир в 19-м веке» → 1800 |
+| A region's origins: its civilizations, first states or the beginning of its history | the first culture or state it covers in its own right, even if later ones fill more of it | «Первые цивилизации Америки» → -1500 (Olmecs), «Цивилизации Чёрной Африки» → -500 (first iron cultures), «Начало японской истории» → -300 (Yayoi) |
 | A country's or city's whole story, founding to about the present | its founding, even if the early years get little time | Южная Африка → 1652, Сингапур → 1819 |
 | Older history told only to explain a later subject | the later subject | «Ликбез по Сирии» → 2011 |
 
